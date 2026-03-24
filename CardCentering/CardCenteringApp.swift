@@ -1,32 +1,22 @@
 //
-//  CardCenteringApp.swift
+//  CardCendetingApp.swift
 //  CardCentering
 //
 //  Created by Lewis Williams on 24/03/2026.
 //
-
 import SwiftUI
-import SwiftData
 
 @main
-struct CardCenteringApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+struct CardCenteringApp: App
+{
+    @StateObject private var checkSession = CheckSession()
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
-    var body: some Scene {
-        WindowGroup {
+    var body: some Scene
+    {
+        WindowGroup
+        {
             ContentView()
+                .environmentObject(checkSession)
         }
-        .modelContainer(sharedModelContainer)
     }
 }
